@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0b0e14;
+  --bg-surface: #141925;
+  --border: #232a3b;
+  --accent-gold: #e8b670;
+  --accent-cyan: #5bd6d0;
+  --warn-amber: #f2a65a;
+  --danger-rose: #e5688a;
+  --ok-jade: #7bd88f;
+  --ease-stage: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-enter: 240ms;
+  --dur-stage: 480ms;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-hi, #ecf0f8);
+  font-family: Inter, "HarmonyOS Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 微噪点底纹：去塑料感，增胶片颗粒 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

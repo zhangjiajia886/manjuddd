@@ -1,0 +1,48 @@
+# 14-ddd-manju environment files
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Node / 前端依赖
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+*.log
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Local runtime
+logs/
+storage/
+.dev-logs/
+.dev-run/
+
+# 小说域 SQLite 持久化文件（上传/分析/入库数据，本地态，不入库）
+var/
+*.sqlite3
+
+# 小说原文素材（版权内容 + 大文件，仅本地测试用，不入公开仓库）
+*.txt
+
+# 第三方教程素材（下载的学习资料，非代码，含超 GitHub 100MB 上限的大文件）
+漫剧真实教程/
+真实案例/
+
+# macOS
+.DS_Store
+
+# 本地测试运行日志
+pytest_run.log
+
+# 含真实密钥的本地配置文档（绝不入库）
+docs/基本配置.md
